@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schulte Grid Trainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Focus Trainer</p>
+        <h1 id="page-title">Schulte Grid</h1>
+        <p class="intro">
+          从 1 开始按顺序点击数字，训练注意力、视觉搜索和反应速度。
+        </p>
+      </section>
+
+      <section class="panel" aria-label="训练控制区">
+        <div class="stats">
+          <div>
+            <span class="stat-label">下一步</span>
+            <strong id="next-number">1</strong>
+          </div>
+          <div>
+            <span class="stat-label">用时</span>
+            <strong id="timer">00.00s</strong>
+          </div>
+          <div>
+            <span class="stat-label">最佳</span>
+            <strong id="best-time">--</strong>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label for="grid-size">难度</label>
+          <select id="grid-size">
+            <option value="3">3 x 3</option>
+            <option value="4">4 x 4</option>
+            <option value="5" selected>5 x 5</option>
+            <option value="6">6 x 6</option>
+          </select>
+          <button id="restart" type="button">重新开始</button>
+          <button id="leaderboard-open" type="button">排行榜</button>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite">
+          点击 1 开始计时。
+        </div>
+      </section>
+
+      <section class="board-card" aria-label="舒尔特方格游戏区">
+        <div id="board" class="board"></div>
+      </section>
+    </main>
+
+    <div id="leaderboard-modal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-leaderboard></div>
+      <section class="leaderboard" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title">
+        <div class="leaderboard-head">
+          <div>
+            <p class="eyebrow">Top 10</p>
+            <h2 id="leaderboard-title">排行榜</h2>
+            <p id="leaderboard-subtitle">当前难度：5 x 5</p>
+          </div>
+          <button id="leaderboard-close" class="icon-button" type="button" aria-label="关闭排行榜">×</button>
+        </div>
+
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+        <p id="leaderboard-empty" class="leaderboard-empty">还没有记录，完成一次训练后会自动保存。</p>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
